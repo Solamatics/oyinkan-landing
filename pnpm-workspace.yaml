@@ -1,3 +1,14 @@
 allowBuilds:
+  build: true
+  esbuild: true
   sharp: false
   unrs-resolver: false
+permissions:
+  '@prisma/client':
+    build: true
+  '@prisma/engines':
+    build: true
+  build:
+    skills: true
+  prisma:
+    build: true
