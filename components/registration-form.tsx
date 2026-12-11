@@ -122,8 +122,9 @@ export function RegistrationForm() {
       setFormError(
         "We could not reach the server. Please check your connection and try again."
       );
-    }
+    } finally {
     setSubmitting(false);
+    }
   }
 
   if (!open) {
