@@ -17,7 +17,7 @@ export function Story() {
               label="You preparing food, shopping at the market, or with your OYINKAN ingredients"
               alt="Founder preparing wholesome Nigerian food"
               src={content.images.storyKitchen || undefined}
-              className="aspect-[4/5] rounded-[2rem]"
+              className="aspect-4/5 rounded-4xl"
             />
             <p className="mt-4 font-serif text-lg text-clay italic">
               {siteConfig.brand.tagline}

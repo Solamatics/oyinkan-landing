@@ -1,6 +1,6 @@
 export const host = {
   name: "Kanyinsola Afikode",
-  title: "Founder of OYINKAN and lifestyle educator",
+  title: "Founder of OYINKAN",
   // Put your photo in /public/images and set the path, e.g. "/images/host.jpg"
   image: "/images/oyinkan.jpeg",
   // Only fill this if you hold verified qualifications (e.g. "Registered Dietitian").
@@ -9,10 +9,7 @@ export const host = {
   bio: [
     "OYINKAN was born from my personal wellness journey and my passion for helping people make more intentional food and lifestyle choices.",
     "What I share comes from lived experience: changing how I eat, cook, shop and live, and exploring herbs with curiosity and care.",
-    "[ADD ONE PERSONAL LINE: where you are from, what you love about Nigerian food, or why this work matters to you. Delete this box if you prefer.]",
   ],
-  disclaimer:
-    "I am a founder and lifestyle educator sharing lived experience. I am not a medical professional, and nothing in this class replaces advice from your doctor.",
 } as const;
 
 export const urgency = {

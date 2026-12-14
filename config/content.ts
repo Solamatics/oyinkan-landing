@@ -5,7 +5,7 @@ export const content = {
   // Leave "" to show a labelled placeholder.
   images: {
     founderHero: "/images/readings.jpeg",
-    storyKitchen: "",
+    storyKitchen: "/images/oyinkan-cooking.jpeg",
   },
 
   readings: {
@@ -20,7 +20,6 @@ export const content = {
     paragraphs: [
       "My blood sugar readings once stood at 345. A little over two months later, they were sitting in a steady range of 86-95.",
       "I did not get there by chasing a miracle. I got there by paying attention to what I ate, how I cooked, what I bought at the market and how I lived each day. Along the way, I also explored herbs and learned what I could about them, including what the evidence says and what to be careful about.",
-      "[ADD YOUR OWN WORDS HERE: one or two sentences about the moment or season that pushed you to change. Write only what is true for you. Delete this box if you prefer not to include it.]",
       "That journey changed my relationship with food. The kitchen stopped being just the place where meals happen. It became the place where I made small, deliberate choices, one meal at a time.",
       "OYINKAN was born from that experience. It started as a way to share what I had learned and has grown into a space for people who want to live more intentionally, with food and habits rooted in nature.",
       "In this free masterclass, I will share the changes I made, the lessons I learned and the questions I believe are worth asking before you begin. My story is my own and it is not a promise of results, but I hope it gives you a clearer place to start.",
