@@ -1,8 +1,8 @@
 export const host = {
-  name: "[YOUR NAME]",
+  name: "Kanyinsola Afikode",
   title: "Founder of OYINKAN and lifestyle educator",
   // Put your photo in /public/images and set the path, e.g. "/images/host.jpg"
-  image: "",
+  image: "/images/oyinkan.jpeg",
   // Only fill this if you hold verified qualifications (e.g. "Registered Dietitian").
   // Leave empty otherwise. If you add credentials, also edit the disclaimer below.
   credentials: "",

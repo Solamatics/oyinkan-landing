@@ -18,7 +18,7 @@ export function Host() {
               label="Professional portrait of you: confident, warm, natural light"
               alt={`${host.name}, founder of OYINKAN`}
               src={host.image || undefined}
-              className="relative aspect-[4/5] rounded-2xl bg-ivory"
+              className="relative aspect-4/5 rounded-2xl bg-ivory"
             />
           </div>
         </Reveal>

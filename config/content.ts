@@ -4,21 +4,21 @@ export const content = {
   // Put image files in /public/images and set the path here, e.g. "/images/founder.jpg".
   // Leave "" to show a labelled placeholder.
   images: {
-    founderHero: "",
+    founderHero: "/images/readings.jpeg",
     storyKitchen: "",
   },
 
   readings: {
     before: "345",
-    after: "86–95",
+    after: "86-95",
     period: "Approximately two months apart",
-    unit: "[CONFIRM UNIT, e.g. mg/dL]",
-    conditions: "[CONFIRM TESTING CONDITIONS, e.g. fasting or random]",
+    unit: "86mg/dL",
+    conditions: "Fasting Blood Sugar",
   },
 
   story: {
     paragraphs: [
-      "My blood sugar readings once stood at 345. A little over two months later, they were sitting in a steady range of 86 to 95.",
+      "My blood sugar readings once stood at 345. A little over two months later, they were sitting in a steady range of 86-95.",
       "I did not get there by chasing a miracle. I got there by paying attention to what I ate, how I cooked, what I bought at the market and how I lived each day. Along the way, I also explored herbs and learned what I could about them, including what the evidence says and what to be careful about.",
       "[ADD YOUR OWN WORDS HERE: one or two sentences about the moment or season that pushed you to change. Write only what is true for you. Delete this box if you prefer not to include it.]",
       "That journey changed my relationship with food. The kitchen stopped being just the place where meals happen. It became the place where I made small, deliberate choices, one meal at a time.",

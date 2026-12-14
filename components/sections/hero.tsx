@@ -99,7 +99,7 @@ export function Hero() {
                 priority
                 className="aspect-4/5 rounded-4xl rounded-t-[12rem] bg-ivory shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)]"
               />
-              <ReadingsCard className="relative z-10 mx-3 -mt-10 lg:absolute lg:-bottom-10 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-76" />
+              <ReadingsCard className="relative z-10 mx-3 -mt-10 lg:absolute lg:-bottom-20 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-76" />
             </div>
           </Reveal>
         </div>

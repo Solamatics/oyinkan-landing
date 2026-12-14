@@ -59,7 +59,7 @@ export function ReadingsCard({ className }: { className?: string }) {
 
       <p className="mt-4 text-sm font-medium">{r.period}</p>
       <p className="mt-1 text-xs leading-snug text-forest/65">
-        Unit: {r.unit}. Testing conditions: {r.conditions}.
+        Unit: {r.unit}. <br />Testing conditions: {r.conditions}.
       </p>
 
       <p className="mt-4 border-t border-forest/10 pt-3 text-[11px] leading-snug text-forest/65">
