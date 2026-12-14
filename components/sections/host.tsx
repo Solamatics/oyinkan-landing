@@ -61,9 +61,6 @@ export function Host() {
           </div>
 
           <Reveal>
-            <p className="mt-8 border-l-2 border-gold pl-4 text-sm leading-relaxed text-forest/75">
-              {host.disclaimer}
-            </p>
             <p className="mt-6 font-serif text-xl text-clay italic">
               {siteConfig.brand.tagline}
             </p>
