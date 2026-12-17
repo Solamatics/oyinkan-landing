@@ -60,7 +60,7 @@ export const siteConfig = {
   contact: {
     // TODO: replace placeholders
     email: "hello@oyinkan.com",
-    phone: "+234 000 000 0000",
+    phone: "+234 909 127 1460",
   },
 
   social: {
