@@ -21,11 +21,11 @@ export const siteConfig = {
   masterclass: {
     title: "High Blood Sugar Has No Age Limit!",
     // TODO: confirm. ISO format with the +01:00 offset (West Africa Time).
-    startISO: "2027-01-12T19:00:00+01:00",
+    startISO: "2027-01-07T19:00:00+01:00",
     platformLabel: "Online via WhatsApp",
     paidProgramme: {
       name: "30-Day Lifestyle Education Programme",
-      priceLabel: "₦15,000",
+      priceLabel: "₦20,000",
     },
   },
 
@@ -33,7 +33,7 @@ export const siteConfig = {
     // TODO: confirm. The countdown and the server both use this exact moment,
     // so a refresh can never reset it.
     // deadlineISO: "2026-12-11T20:00:00+01:00",
-    deadlineISO: "2027-01-10T20:00:00+01:00",
+    deadlineISO: "2027-01-06T20:00:00+01:00",
     capacity: {
       max: 100,
       // Set to true ONLY if registration will genuinely close at `max`.
@@ -53,7 +53,6 @@ export const siteConfig = {
 
   whatsapp: {
     // Create the group in WhatsApp > Invite via link, then paste it in .env.local
-    groupLink: process.env.NEXT_PUBLIC_WHATSAPP_GROUP_LINK ?? "",
     saveAsName: "OYINKAN Wellness",
   },
 

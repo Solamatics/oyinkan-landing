@@ -18,7 +18,7 @@ function readFirstName(): string | null {
   }
 }
 
-export function ThankYouContent() {
+export function ThankYouContent({ groupLink }: { groupLink: string }) {
   const firstName = useSyncExternalStore(
     () => () => {},
     readFirstName,
@@ -26,7 +26,7 @@ export function ThankYouContent() {
   );
 
   const { whatsapp, contact, masterclass, bonus } = siteConfig;
-  const link = whatsapp.groupLink;
+  const link = groupLink;
 
   const steps = [
     {
@@ -90,7 +90,7 @@ export function ThankYouContent() {
               ) : (
                 <div className="w-full max-w-md rounded-xl border border-gold/40 bg-ivory/10 p-4 text-sm">
                   {process.env.NODE_ENV === "development"
-                    ? "Dev notice: set NEXT_PUBLIC_WHATSAPP_GROUP_LINK in .env to show the group button."
+                    ? "Dev notice: set WHATSAPP_GROUP_LINK in .env to show the group button."
                     : "The group link is being set up. Please check back in a few minutes."}
                 </div>
               )}

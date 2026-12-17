@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { siteConfig } from "@/config/site";
 import { dbConfigured, prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
@@ -8,13 +9,30 @@ import {
   registrationSchema,
   type RegisterResponse,
 } from "@/lib/schemas";
-import { Prisma } from "@/lib/generated/prisma/client";
-
+import {
+  SESSION_COOKIE,
+  SESSION_MAX_AGE_SECONDS,
+  createSessionToken,
+  sessionConfigured,
+} from "@/lib/session";
 
 class CapacityError extends Error {}
 
 const json = (body: RegisterResponse, status = 200) =>
   NextResponse.json(body, { status });
+
+/** Success response that also hands the visitor their access cookie. */
+function withSession(body: RegisterResponse, status: number, registrationId: string) {
+  const res = NextResponse.json(body, { status });
+  res.cookies.set(SESSION_COOKIE, createSessionToken(registrationId), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  });
+  return res;
+}
 
 export async function POST(req: Request) {
   // 1. Basic abuse protection
@@ -68,8 +86,8 @@ export async function POST(req: Request) {
   }
   const data = parsed.data;
 
-  // 5. Be honest when the backend is not connected
-  if (!dbConfigured) {
+  // 5. Be honest when the backend is not fully connected
+  if (!dbConfigured || !sessionConfigured()) {
     return json(
       {
         status: "error",
@@ -103,18 +121,19 @@ export async function POST(req: Request) {
       where: { phone: data.phone },
       select: { id: true },
     });
-    if (existing) return json({ status: "already_registered" });
+    if (existing) return withSession({ status: "already_registered" }, 200, existing.id);
 
     // 8. Capacity check and insert in one serializable transaction (no overselling)
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
+        let registrationId = "";
         await prisma.$transaction(
           async (tx) => {
             if (capacity.enforce) {
               const count = await tx.registration.count();
               if (count >= capacity.max) throw new CapacityError();
             }
-            await tx.registration.create({
+            const row = await tx.registration.create({
               data: {
                 firstName: data.firstName,
                 phone: data.phone,
@@ -126,11 +145,13 @@ export async function POST(req: Request) {
                 utmContent: data.utm?.content,
                 utmTerm: data.utm?.term,
               },
+              select: { id: true },
             });
+            registrationId = row.id;
           },
           { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
         );
-        return json({ status: "ok" }, 201);
+        return withSession({ status: "ok" }, 201, registrationId);
       } catch (e) {
         const isConflict =
           e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2034";
@@ -155,7 +176,14 @@ export async function POST(req: Request) {
       );
     }
     if (e instanceof Prisma.PrismaClientKnownRequestError) {
-      if (e.code === "P2002") return json({ status: "already_registered" });
+      if (e.code === "P2002") {
+        // Two simultaneous submissions of the same number: find the existing row
+        const dup = await prisma.registration.findUnique({
+          where: { phone: data.phone },
+          select: { id: true },
+        });
+        if (dup) return withSession({ status: "already_registered" }, 200, dup.id);
+      }
       if (e.code === "P2034") {
         return json(
           { status: "error", code: "RETRY", message: "That was busy. Please tap the button again." },

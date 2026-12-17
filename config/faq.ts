@@ -15,7 +15,7 @@ export function getFaqs(): FaqItem[] {
     },
     {
       q: "Who can attend the masterclass?",
-      a: "Any adult who wants to be more intentional about their food and lifestyle choices. That includes people living with diabetes or prediabetes, young adults, people with a family history of diabetes, and anyone caring for a loved one. The examples are rooted in Nigerian food and everyday life.",
+      a: "Anyone who wants to be more intentional about their food and lifestyle choices. That includes people living with diabetes or prediabetes, young adults, people with a family history of diabetes, and anyone caring for a loved one. The examples are rooted in Nigerian food and everyday life.",
     },
     {
       q: "Can I attend if I have not been diagnosed with diabetes?",
